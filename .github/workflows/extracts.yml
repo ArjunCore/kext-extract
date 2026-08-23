@@ -1,0 +1,21 @@
+name: Extract Kexts
+
+on:
+  workflow_dispatch:
+
+jobs:
+  extract:
+    runs-on: macos-13
+    steps:
+      - name: Copy kexts
+        run: |
+          mkdir -p output
+          cp -R /System/Library/Extensions/AppleIntelICLGraphics.kext output/ || echo "ICLGraphics not found on this runner"
+          cp -R /System/Library/Extensions/AppleIntelICLLPGraphicsFramebuffer.kext output/ || echo "ICLLPGraphicsFramebuffer not found on this runner"
+          ls -la output/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: icelake-kexts
+          path: output/
